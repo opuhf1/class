@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>달빛카페 MOONLIGHT | 메뉴</title>
+  <meta name="description" content="밤에 문을 여는 달빛카페의 메뉴판입니다. 커피, 논커피, 디저트, 시즌 메뉴와 보름달 컵치킨.">
+  <meta name="theme-color" content="#0a0918">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#menu">메뉴 바로가기</a>
+
+  <!-- 헤더: 로고 + 영업 상태 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="달빛카페 처음으로">
+        <span class="brand-moon" aria-hidden="true"></span>
+        <div class="brand-text">
+          <h1 class="brand-name">달빛카페</h1>
+          <small>MOONLIGHT CAFE</small>
+        </div>
+      </a>
+      <p class="status" id="open-status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">영업 정보를 확인하는 중…</span>
+      </p>
+    </div>
+  </header>
+
+  <!-- 카테고리 탭 (script.js가 버튼을 채움) -->
+  <nav class="tabs" aria-label="메뉴 분류">
+    <div class="container tabs-inner" id="tabs"></div>
+  </nav>
+
+  <main>
+    <!-- 히어로: 오늘 밤의 시그니처 -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="sticker">TONIGHT'S SIGNATURE</p>
+        <h2 id="hero-title">달빛 크림 라떼</h2>
+        <p class="hero-desc">꿀을 넣은 크림 위에 시나몬을 한 겹.<br>달이 뜨는 시간에만 내리는 한 잔.</p>
+        <div class="hero-buy">
+          <span class="hero-price">5,500원</span>
+          <button type="button" class="btn-primary" data-action="plus" data-id="moon-cream-latte">주문에 담기 +</button>
+        </div>
+      </div>
+      <img class="hero-img" src="images/hero.svg" width="400" height="400" alt="보름달 아래 달빛 크림 라떼 일러스트">
+    </section>
+
+    <!-- 메뉴 목록 (script.js가 채움) -->
+    <section id="menu" class="menu container" aria-labelledby="menu-title">
+      <div class="section-head">
+        <p class="eyebrow">MENU</p>
+        <h2 id="menu-title">오늘 밤의 메뉴</h2>
+      </div>
+      <!-- 메뉴 검색 + 랜덤 추천 -->
+      <div class="menu-tools">
+        <input class="search" type="search" id="menu-search" placeholder="메뉴 검색 (예: 라떼, 치킨)" aria-label="메뉴 검색" autocomplete="off">
+        <button type="button" class="btn-ghost pick-btn" data-action="pick">🎲 오늘 뭐 먹지?</button>
+        <div class="pick-result" id="pick-result" aria-live="polite" hidden></div>
+      </div>
+      <div id="menu-list"></div>
+      <noscript>
+        <p class="cart-empty">메뉴를 보려면 브라우저에서 JavaScript를 켜 주세요.</p>
+      </noscript>
+    </section>
+
+    <!-- 주문 계산기 -->
+    <section id="cart" class="cart container" aria-labelledby="cart-title">
+      <div class="cart-box">
+        <div class="section-head">
+          <p class="eyebrow">ORDER</p>
+          <h2 id="cart-title">주문 계산기</h2>
+        </div>
+        <p class="cart-empty" id="cart-empty">아직 담은 메뉴가 없어요. 메뉴의 <b>+</b> 버튼을 눌러 보세요.</p>
+        <ul class="cart-list" id="cart-list"></ul>
+        <div class="cart-total">
+          <span>총 <b id="cart-count">0</b>개</span>
+          <strong id="cart-total" aria-live="polite">0원</strong>
+        </div>
+        <button type="button" class="btn-ghost" id="cart-clear" data-action="clear" disabled>모두 비우기</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 화면 아래 고정 주문 바 -->
+  <a class="cart-bar" id="cart-bar" href="#cart" hidden>
+    <span>🌙 <b id="bar-count">0</b>개 담음</span>
+    <strong id="bar-total">0원</strong>
+  </a>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">달빛카페 MOONLIGHT</p>
+        <p>달이 뜨면 문을 엽니다.</p>
+      </div>
+      <dl class="info">
+        <div><dt>위치</dt><dd>서울시 달빛구 은하로 15, 1층</dd></div>
+        <div><dt>영업시간</dt><dd>매일 18:00 – 02:00 · 화요일 휴무</dd></div>
+        <div><dt>SNS</dt><dd>@moonlight.cafe</dd></div>
+      </dl>
+    </div>
+  </footer>
+</body>
+</html>
