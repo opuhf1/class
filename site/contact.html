@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>견적 문의 | 펜테크</title>
+  <meta name="description" content="펜테크 견적·시공 문의와 협약 문의 양식입니다.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/page-contact.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo_color.webp" alt="(주)펜테크 Paint Technology" width="152" height="38"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-label="메뉴 열기">☰</button>
+    <nav class="gnb" aria-label="주 메뉴">
+      <ul>
+        <li><a href="about.html">회사소개</a></li>
+        <li class="has-sub"><button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-solution">공법·시공사례</button>
+          <ul class="sub" id="sub-solution">
+            <li><a href="solution.html#roof">지붕 <span>루프가드</span></a></li>
+            <li><a href="solution.html#wall">외벽 <span>월터가드</span></a></li>
+            <li><a href="solution.html#floor">바닥 <span>펜터가드·로드가드·폴리우레아</span></a></li>
+          </ul>
+        </li>
+        <li><a href="aireka.html">에어레카</a></li>
+        <li><a href="tv.html">옥상남TV</a></li>
+        <li><a href="faq.html">자주 묻는 질문</a></li>
+        <li><a href="contact.html?type=partner">협약 문의</a></li>
+      </ul>
+    </nav>
+    <div class="head-call">
+      <span class="lang-switch"><b aria-current="true">KR</b><a href="en/contact.html" lang="en" hreflang="en">EN</a></span>
+      <a class="tel" href="tel:15997041">1599-7041</a>
+      <a class="btn" href="contact.html" aria-current="page">견적 문의</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="label" id="head-label">Inquiry</p>
+      <h1 id="head-title">견적 문의</h1>
+      <p id="head-desc">시공 전 궁금한 사항을 빠르게 확인하실 수 있습니다.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap contact">
+      <aside class="side">
+        <h2><strong class="kw">전화</strong>가 가장 빠릅니다</h2>
+        <a class="tel big" href="tel:15997041">1599-7041</a>
+        <p>문의를 남기시면 담당자가 확인 후 연락드립니다.</p>
+        <ol aria-label="상담 진행 순서">
+          <li><b>01</b><span>문의 남기기</span></li>
+          <li><b>02</b><span>현장 상태 진단</span></li>
+          <li><b>03</b><span>맞는 공법·견적 안내</span></li>
+        </ol>
+      </aside>
+
+      <form id="form" novalidate aria-describedby="form-note">
+        <fieldset>
+          <legend>문의 종류</legend>
+          <div class="seg">
+            <label><input type="radio" name="type" value="quote" checked> 견적·시공 문의</label>
+            <label><input type="radio" name="type" value="partner"> 협약 문의</label>
+          </div>
+        </fieldset>
+
+        <div class="field" id="method-field">
+          <label class="flabel" for="method">관련 공법</label>
+          <select id="method" name="method">
+            <option value="">잘 모르겠어요 (상담 시 안내)</option>
+            <option value="roof">지붕 · 루프가드</option>
+            <option value="wall">외벽 · 월터가드</option>
+            <option value="floor">바닥 · 펜터가드</option>
+            <option value="road">미끄럼 방지 · 로드가드</option>
+            <option value="poly">폴리우레아</option>
+            <option value="aireka">에어레카 (AI 균열 진단)</option>
+          </select>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label class="flabel" for="name">담당자명<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-err">
+            <p class="err" id="name-err"></p>
+          </div>
+          <div class="field">
+            <label class="flabel" for="company">업체명</label>
+            <input type="text" id="company" name="company" autocomplete="organization" placeholder="예: OO아파트 관리사무소">
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label class="flabel" for="phone">연락처<span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required aria-describedby="phone-err">
+            <p class="err" id="phone-err"></p>
+          </div>
+          <div class="field">
+            <label class="flabel" for="email">이메일</label>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-err">
+            <p class="err" id="email-err"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="message">문의내용<span class="req" aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" required aria-describedby="message-err" placeholder="건물 종류, 문제 부위, 위치 등을 적어 주시면 더 정확히 안내해 드립니다."></textarea>
+          <p class="err" id="message-err"></p>
+        </div>
+
+        <div class="field">
+          <label class="agree"><input type="checkbox" id="agree" name="agree" required aria-describedby="agree-err">
+            <span>(필수) 개인정보 수집에 동의합니다.<small>수집 항목: 담당자명, 업체명, 연락처, 이메일 · 목적: 문의 회신</small></span></label>
+          <p class="err" id="agree-err"></p>
+        </div>
+
+        <div class="submit"><button class="btn" type="submit">문의 남기기</button></div>
+        <p id="form-note" style="color:var(--muted);font-size: 16px;margin-top:-12px">* 표시는 필수 항목입니다. 이 사이트는 수업용 시연 페이지라 문의가 실제로 전송되지 않습니다.</p>
+
+        <div class="result" id="result" role="status" tabindex="-1" hidden></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>㈜펜테크</strong>
+      <dl>
+        <dt>본사·연구소</dt><dd>인천광역시 서해구 보도진로73번길 10</dd>
+        <dt>제2공장</dt><dd>인천광역시 서해구 백범로810번길 27-1</dd>
+        <dt>고객문의</dt><dd>1599-7041</dd>
+      </dl>
+    </div>
+    <div>
+      <p>옥상남TV · 네이버 블로그</p>
+      <p class="note">이 사이트는 웹프로그래밍 수업 기말 프로젝트로 다시 기획한 페이지입니다.<br>글·사진·영상 출처: pentech.kr</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

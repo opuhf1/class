@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Quote | Pentech</title>
+  <meta name="description" content="Quote, construction and partnership inquiry form for Pentech.">
+  <link rel="alternate" hreflang="ko" href="../contact.html">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/page-contact.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="../images/logo_color.webp" alt="Pentech Co., Ltd. Paint Technology" width="152" height="38"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-label="Open menu">☰</button>
+    <nav class="gnb" aria-label="Main menu">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li class="has-sub"><button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-solution">Solutions</button>
+          <ul class="sub" id="sub-solution">
+            <li><a href="solution.html#roof">Roof <span>Roof Guard</span></a></li>
+            <li><a href="solution.html#wall">Exterior Wall <span>Wallter Guard</span></a></li>
+            <li><a href="solution.html#floor">Floor <span>Penter Guard · Road Guard · Polyurea</span></a></li>
+          </ul>
+        </li>
+        <li><a href="aireka.html">Aireka</a></li>
+        <li><a href="tv.html">Oksangnam TV</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html?type=partner">Partners</a></li>
+      </ul>
+    </nav>
+    <div class="head-call">
+      <span class="lang-switch"><a href="../contact.html" lang="ko" hreflang="ko">KR</a><b aria-current="true">EN</b></span>
+      <a class="tel" href="tel:15997041">1599-7041</a>
+      <a class="btn" href="contact.html" aria-current="page">Get a Quote</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="label" id="head-label">Inquiry</p>
+      <h1 id="head-title">Request a Quote</h1>
+      <p id="head-desc">Quickly check questions you may have before construction.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap contact">
+      <aside class="side">
+        <h2><strong class="kw">Calling</strong> is fastest</h2>
+        <a class="tel big" href="tel:15997041">1599-7041</a>
+        <p>Leave an inquiry and our team will contact you. Consultation is in Korean.</p>
+        <ol aria-label="How consultation works">
+          <li><b>01</b><span>Leave an inquiry</span></li>
+          <li><b>02</b><span>Site condition diagnosis</span></li>
+          <li><b>03</b><span>Method &amp; quote proposal</span></li>
+        </ol>
+      </aside>
+
+      <form id="form" novalidate aria-describedby="form-note">
+        <fieldset>
+          <legend>Inquiry type</legend>
+          <div class="seg">
+            <label><input type="radio" name="type" value="quote" checked> Quote · construction</label>
+            <label><input type="radio" name="type" value="partner"> Partnership</label>
+          </div>
+        </fieldset>
+
+        <div class="field" id="method-field">
+          <label class="flabel" for="method">Method</label>
+          <select id="method" name="method">
+            <option value="">Not sure (we'll advise)</option>
+            <option value="roof">Roof · Roof Guard</option>
+            <option value="wall">Exterior wall · Wallter Guard</option>
+            <option value="floor">Floor · Penter Guard</option>
+            <option value="road">Anti-slip · Road Guard</option>
+            <option value="poly">Polyurea</option>
+            <option value="aireka">Aireka (AI crack diagnosis)</option>
+          </select>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label class="flabel" for="name">Contact person<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-err">
+            <p class="err" id="name-err"></p>
+          </div>
+          <div class="field">
+            <label class="flabel" for="company">Company name</label>
+            <input type="text" id="company" name="company" autocomplete="organization" placeholder="e.g. building management office">
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label class="flabel" for="phone">Contact number<span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required aria-describedby="phone-err">
+            <p class="err" id="phone-err"></p>
+          </div>
+          <div class="field">
+            <label class="flabel" for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-err">
+            <p class="err" id="email-err"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="message">Inquiry details<span class="req" aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" required aria-describedby="message-err" placeholder="Building type, problem area and location help us advise you accurately."></textarea>
+          <p class="err" id="message-err"></p>
+        </div>
+
+        <div class="field">
+          <label class="agree"><input type="checkbox" id="agree" name="agree" required aria-describedby="agree-err">
+            <span>(Required) I agree to the collection and use of personal information.<small>Items: contact person, company, number, email · Purpose: replying to your inquiry</small></span></label>
+          <p class="err" id="agree-err"></p>
+        </div>
+
+        <div class="submit"><button class="btn" type="submit">Send inquiry</button></div>
+        <p id="form-note" style="color:var(--muted);font-size:16px;margin-top:-12px">* Required. This is a class demo site; inquiries are not actually sent.</p>
+
+        <div class="result" id="result" role="status" tabindex="-1" hidden></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>Pentech Co., Ltd.</strong>
+      <dl>
+        <dt>HQ &amp; R&amp;D Center</dt><dd>인천광역시 서해구 보도진로73번길 10 (Incheon, Korea)</dd>
+        <dt>Factory 2</dt><dd>인천광역시 서해구 백범로810번길 27-1 (Incheon, Korea)</dd>
+        <dt>Customer Service</dt><dd>1599-7041</dd>
+      </dl>
+    </div>
+    <div>
+      <p>Oksangnam TV · Naver Blog</p>
+      <p class="note">This site was redesigned as a final project for a web programming class.<br>Text, photos and videos: pentech.kr</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/contact.js"></script>
+</body>
+</html>

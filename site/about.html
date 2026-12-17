@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>회사소개 | 펜테크</title>
+  <meta name="description" content="건물의 상처를 발견하고, 치유하며, 오래도록 지켜내는 건설보수 전문기업 ㈜펜테크의 비전과 연혁입니다.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/page-about.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo_color.webp" alt="(주)펜테크 Paint Technology" width="152" height="38"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-label="메뉴 열기">☰</button>
+    <nav class="gnb" aria-label="주 메뉴">
+      <ul>
+        <li><a href="about.html" aria-current="page">회사소개</a></li>
+        <li class="has-sub"><button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-solution">공법·시공사례</button>
+          <ul class="sub" id="sub-solution">
+            <li><a href="solution.html#roof">지붕 <span>루프가드</span></a></li>
+            <li><a href="solution.html#wall">외벽 <span>월터가드</span></a></li>
+            <li><a href="solution.html#floor">바닥 <span>펜터가드·로드가드·폴리우레아</span></a></li>
+          </ul>
+        </li>
+        <li><a href="aireka.html">에어레카</a></li>
+        <li><a href="tv.html">옥상남TV</a></li>
+        <li><a href="faq.html">자주 묻는 질문</a></li>
+        <li><a href="contact.html?type=partner">협약 문의</a></li>
+      </ul>
+    </nav>
+    <div class="head-call">
+      <span class="lang-switch"><b aria-current="true">KR</b><a href="en/about.html" lang="en" hreflang="en">EN</a></span>
+      <a class="tel" href="tel:15997041">1599-7041</a>
+      <a class="btn" href="contact.html">견적 문의</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="label">Company</p>
+      <h1>회사소개</h1>
+      <p>건설보수를 전문으로, <strong class="kw">주거의 안전</strong>을 만들어갑니다.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap mission">
+      <blockquote class="reveal">‘건물의 상처를 발견하고, 치유하며,<br>오래도록 지켜낸다’</blockquote>
+      <p class="reveal">㈜펜테크는 이 사명 아래 건설보수 분야의 새로운 기준을 만들어 온 기업입니다. 루프가드, 차열방수, 외벽방수도장 등 특허 기술을 기반으로 노후 건축물에 새로운 생명을 불어넣고, 고객의 주거 안정과 더 나은 도시 환경을 만드는 데 집중해 왔습니다.</p>
+      <p class="reveal">펜테크는 단순한 시공을 넘어, 건물의 상태를 진단하고 가장 적합한 기술로 치유하는 건물유지보수 전문기업입니다.</p>
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="vision-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Vision</p>
+        <h2 class="sec-title" id="vision-title">더 완전한 방수 기술로 <strong class="kw">안전한 건물</strong>과<br>지속 가능한 생활환경을 만듭니다</h2>
+      </div>
+      <div class="vision">
+        <div class="reveal"><b>01 방수기준</b><h3>방수의 기준을 한 단계 더 높이겠습니다</h3><p>프리미엄 방수 페인트 기술로 건물의 수명과 구조적 안전을 지켜갑니다.</p></div>
+        <div class="reveal"><b>02 AI·드론</b><h3>AI·드론 기술로 더 정밀하게 관리하겠습니다</h3><p>자사가 개발한 에어레카의 데이터 기반 진단으로 위험 요소를 더 빠르게 발견합니다.</p></div>
+        <div class="reveal"><b>03 지속가능</b><h3>지속가능한 기술을 개발하겠습니다</h3><p>친환경성과 지속성을 고려한 방수 기술로 건축물의 미래를 지킵니다.</p></div>
+        <div class="reveal"><b>04 신뢰</b><h3>정직한 시공으로 신뢰를 지키겠습니다</h3><p>투명한 공정과 책임 있는 기술로 믿을 수 있는 기업으로 남겠습니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="history-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">History</p>
+        <h2 class="sec-title" id="history-title">기술로 쌓아온 <strong class="kw">신뢰</strong>,<br>시간으로 증명된 성장의 기록</h2>
+      </div>
+      <div class="era-tabs" role="tablist" aria-label="연혁 시기" id="eraTabs"></div>
+      <div id="eraPanel" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="cert-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Patents &amp; Certifications</p>
+        <h2 class="sec-title" id="cert-title"><strong class="kw">기술</strong>로 증명하고, <strong class="kw">인증</strong>으로 신뢰를 완성합니다</h2>
+      </div>
+      <div class="certs">
+        <div class="cert reveal"><h3>특허</h3><ul><li>노출식 차열방수복합공법</li><li>옥상 방수층 보수공법 · 외벽시트 보수공법</li><li>제 10-2864606호 친환경 폴리우레탄계 포장도료</li><li>제 10-2485610호 내마모성 및 차열성 미끄럼방지 포장재</li></ul></div>
+        <div class="cert reveal"><h3>인증</h3><ul><li>환경표지 인증 (루프가드 · 폴리우레아 · 도막형바닥재 · 미끄럼방지포장재)</li><li>폴리우레아 KC인증</li><li>단체표준인증 (도막형바닥재, 미끄럼방지 포장재)</li></ul></div>
+        <div class="cert reveal"><h3>선정 · 면허</h3><ul><li>LH 우수 신기술 선정</li><li>연구개발전담부서 인정</li><li>시설물 유지관리업 · 건축공사업 면허</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="place-title">
+    <div class="wrap">
+      <div class="sec-head"><p class="label">Location</p><h2 class="sec-title" id="place-title">오시는 길</h2></div>
+      <div class="place">
+        <div class="reveal"><h3>본사 · 기업부설연구소</h3><p>인천광역시 서해구 보도진로73번길 10</p></div>
+        <div class="reveal"><h3>제2공장</h3><p>인천광역시 서해구 백범로810번길 27-1</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div>
+      <h2 id="cta-title">현장에 맞는 <strong class="kw">정확한 상담</strong>으로<br>최적의 시공 해법을 제안합니다</h2>
+      <p class="sub-link">협력 파트너를 찾고 계신가요? <a href="contact.html?type=partner">협약 문의</a></p>
+    </div>
+    <div class="actions">
+      <a class="tel" href="tel:15997041">1599-7041</a>
+      <a class="btn" href="contact.html">견적 문의</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>㈜펜테크</strong>
+      <dl>
+        <dt>본사·연구소</dt><dd>인천광역시 서해구 보도진로73번길 10</dd>
+        <dt>제2공장</dt><dd>인천광역시 서해구 백범로810번길 27-1</dd>
+        <dt>고객문의</dt><dd>1599-7041</dd>
+      </dl>
+    </div>
+    <div>
+      <p>옥상남TV · 네이버 블로그</p>
+      <p class="note">이 사이트는 웹프로그래밍 수업 기말 프로젝트로 다시 기획한 페이지입니다.<br>글·사진·영상 출처: pentech.kr</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+// 연혁: 시기별 탭 (pentech.kr 연혁 페이지 기준)
+const ERAS = [
+  { name: 'PENTECH Infinity', range: '2024~', desc: 'AI 기반 미래 확장과 지속 가능성', years: [
+    ['2025', [['12', '에어레카(AI 기반 건축물 외벽 균열 정밀 진단 시스템) 런칭'], ['12', '환경표지 인증 갱신 (루프가드/방수 바닥재용 페인트)'], ['11', '중국 신생그룹(欣生) MOU 체결'], ['09', '특허 취득 (라이닝 조성물 포함 콘크리트 바닥용 친환경 폴리우레탄계 도료)'], ['09', '환경표지 인증 갱신 (폴리우레아)'], ['09', '베트남 하이펙글로벌 MOU 체결'], ['07', 'AI 진단시스템 MOU 체결 (산학협력)'], ['03', '본사/공장 확장 준공식'], ['02', '베트남 짜빈대학교 MOU 체결']]],
+    ['2024', [['', '사단법인 ‘사랑의 파란우산’ 설립 (ESG경영)'], ['05', '환경표지 인증 갱신 (도막형바닥재, 미끄럼방지포장재)'], ['05', '필리핀 디모데학교 월터가드 공사'], ['01', 'ESG 경영선포식']]],
+  ]},
+  { name: 'PENTECH Revolution', range: '2020~2023', desc: '시장 혁신의 전환점', years: [
+    ['2023', [['06', '폴리우레아 KC인증 획득'], ['', '포항 삼도 및 DMC한양 세계 최초 ‘방수페인트’ 외벽 적용'], ['', '환경표지 인증 취득 (루프가드/방수 바닥재용 페인트)'], ['', '특허 취득 (내마모성 · 차열성 미끄럼방지 포장재)'], ['', 'K-방수 선포식 개최 (50개 업체)']]],
+    ['2022', [['', '특허 취득 (외벽방수공법 · 탄성복합방수공법)'], ['', '환경표지 인증 취득 (폴리우레아)'], ['', '한국기동공보 교회방수 MOU 체결'], ['', '면허 취득 (건축공사업)']]],
+    ['2021', [['', '특허 취득 (차열특성 폴리우레아 도막방수공법)'], ['', '노루페인트 MOU 체결'], ['', '환경표지 인증 취득 (도막형바닥재, 미끄럼방지포장재)'], ['', '공동대표이사 취임 (여성기업 선정)'], ['', '아파트 지붕디자인 공모전 개최']]],
+    ['2020', [['', '면허 취득 (포장)'], ['', '옥상남 유튜브채널 개설 및 운영 시작'], ['', '특허 취득 (반사차열공법)'], ['', '연구개발전담부서 인정 획득']]],
+  ]},
+  { name: 'PENTECH Evolution', range: '2010~2019', desc: '성장과 확장, 기술 고도화', years: [
+    ['2019', [['', 'JIU(주안대학원대학교) 산학협약 체결']]],
+    ['2018', [['', '동남아 필리핀 방수재 수출'], ['', '로드가드 상표 등록'], ['', '특허 취득 (바닥재 시공 관련 · 외벽시트 보수공법)'], ['', '단체표준인증 (도막형바닥재, 미끄럼방지 포장재)']]],
+    ['2017', [['', '특허 취득 (무기질 방수공법)']]],
+    ['2016', [['', 'LH 우수 신기술 선정'], ['', '특허 취득 (옥상 방수층 보수공법)'], ['', '공장 등록'], ['', '펜테크 본사 사옥 신축 이전']]],
+    ['2014', [['08', '면허 취득 (시설물 유지관리업)'], ['', 'KOTRA 수출기업화사업 선정']]],
+    ['2013', [['', '루프가드 상표 등록']]],
+    ['2012', [['', '면허 취득 (미장, 방수, 조적 공사업)'], ['04', '특허 취득 (노출식 차열방수복합공법)']]],
+  ]},
+  { name: 'PENTECH Genesis', range: '2007~2009', desc: '창립과 기반 형성의 시작', years: [
+    ['2009', [['', 'KR산업 협력업체 등록']]],
+    ['2008', [['10', '벽산건설 협력업체 등록']]],
+    ['2007', [['', '면허 취득 (도장)'], ['', '계룡건설(주) 협력업체 등록'], ['', '㈜펜테크 설립']]],
+  ]},
+];
+let era = 0;
+const tabs = document.getElementById('eraTabs'), panel = document.getElementById('eraPanel');
+function render() {
+  tabs.innerHTML = ERAS.map((e, i) => `<button type="button" role="tab" id="era-${i}" aria-selected="${i === era}" tabindex="${i === era ? 0 : -1}" data-i="${i}">${e.range}<small>${e.name}</small></button>`).join('');
+  const e = ERAS[era];
+  panel.setAttribute('aria-labelledby', `era-${era}`);
+  panel.innerHTML = `<div class="era-head"><h3>${e.name}</h3><p>${e.desc}</p></div>
+    <div class="years">${e.years.map(([y, items]) => `<div class="year"><b>${y}</b><ul>${items.map(([m, t]) => `<li><span>${m ? m + '월' : ''}</span><span>${t}</span></li>`).join('')}</ul></div>`).join('')}</div>`;
+}
+tabs.addEventListener('click', ev => { const b = ev.target.closest('[data-i]'); if (!b) return; era = +b.dataset.i; render(); tabs.querySelector(`[data-i="${era}"]`).focus(); });
+tabs.addEventListener('keydown', ev => {
+  if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+  era = (era + (ev.key === 'ArrowRight' ? 1 : -1) + ERAS.length) % ERAS.length; render(); tabs.querySelector(`[data-i="${era}"]`).focus();
+});
+render();
+</script>
+</body>
+</html>

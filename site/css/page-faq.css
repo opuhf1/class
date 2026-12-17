@@ -1,0 +1,25 @@
+@charset "UTF-8";
+/* faq 페이지 전용 스타일 (한국어·영어 페이지 공용) */
+.faq-layout { display: grid; grid-template-columns: 260px 1fr; gap: 64px; align-items: start; }
+.filter { position: sticky; top: 120px; display: grid; gap: 6px; }
+.filter button { text-align: left; min-height: 54px; padding: 0 18px; border: 0; border-radius: 10px; background: none; font: 600 18px var(--font); color: var(--muted); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.filter button span { font-size: 16px; }
+.filter button[aria-pressed="true"] { background: var(--blue-soft); color: var(--blue); font-weight: 800; }
+details { border-bottom: 1px solid var(--line); }
+details:first-of-type { border-top: 2px solid var(--ink); }
+summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 28px; gap: 16px; padding: 26px 0; align-items: start; }
+summary::-webkit-details-marker { display: none; }
+summary .q { font-size: 20px; font-weight: 700; line-height: 1.5; }
+summary .tag { display: block; font-size: 16px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+summary::after { content: "+"; font-size: 28px; line-height: 1; color: var(--blue); }
+details[open] summary::after { content: "−"; }
+details .a { padding: 0 44px 28px 0; color: var(--muted); }
+details .a p + p { margin-top: 12px; }
+.ask-more { margin-top: 48px; padding: 32px; background: var(--soft); border-radius: var(--radius); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.ask-more p { font-weight: 700; font-size: 19px; }
+@media (max-width: 1000px) {
+  .faq-layout { grid-template-columns: 1fr; gap: 24px; }
+  .filter { position: static; display: flex; flex-wrap: wrap; }
+  .filter button { min-height: 46px; border: 1px solid var(--line); border-radius: 999px; }
+  .filter button span { margin-left: 8px; }
+}

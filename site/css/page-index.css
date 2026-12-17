@@ -1,0 +1,133 @@
+@charset "UTF-8";
+/* index 페이지 전용 스타일 (한국어·영어 페이지 공용) */
+/* ── 메인 전용 ── */
+.hero .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; padding-block: 88px 96px; }
+.hero .slogan2 { display: inline-block; font-size: 18px; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
+.hero h1 { font-size: clamp(42px, 5.2vw, 66px); line-height: 1.2; letter-spacing: -.04em; color: var(--navy); }
+.hero h1 em { font-style: normal; color: var(--blue); }
+.hero p.lead { margin-top: 22px; font-size: 21px; color: var(--muted); max-width: 520px; }
+.hero .actions { margin-top: 40px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.hero .actions .tel { font-size: 24px; }
+.hero .actions small { display: block; font-size: 16px; color: var(--muted); font-weight: 500; }
+.hero-img { border-radius: 24px; overflow: hidden; aspect-ratio: 5 / 4; max-width: 100%; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 세 갈래 공법 */
+.areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.area { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.area .img { aspect-ratio: 4 / 3; max-width: 100%; border-radius: var(--radius); overflow: hidden; background: var(--soft); }
+.area .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.area:hover .img img { transform: scale(1.04); }
+.area .no { margin-top: 24px; font-size: 16px; font-weight: 800; color: var(--blue); letter-spacing: .1em; }
+.area h3 { margin-top: 6px; font-size: 28px; letter-spacing: -.02em; }
+.area .methods { margin-top: 4px; font-weight: 700; color: var(--navy); }
+.area p { margin-top: 10px; color: var(--muted); }
+.area .link { margin-top: 16px; }
+
+/* 에어레카 */
+.aireka { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.aireka ol { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.aireka li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.aireka li b { font-size: 16px; color: var(--blue); letter-spacing: .1em; }
+.aireka .link { margin-top: 28px; }
+.scan { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; max-width: 100%; }
+.scan img { width: 100%; height: 100%; object-fit: cover; }
+.scan .box { position: absolute; border: 2px solid #4fd1ff; border-radius: 4px; box-shadow: 0 0 0 9999px rgba(10,20,45,.18); }
+.scan .tag { position: absolute; left: 20px; bottom: 20px; background: rgba(15,25,55,.85); color: #fff; font-size: 16px; padding: 8px 14px; border-radius: 8px; }
+
+/* 신뢰: 연혁 */
+.history { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; }
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 28px 28px; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); }
+.timeline time { display: block; font-weight: 800; color: var(--navy); }
+.timeline span { color: var(--muted); }
+.certs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.certs span { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 16px; font-weight: 600; }
+
+/* 옥상남TV */
+.videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.video { text-decoration: none; color: inherit; }
+.video .th { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 12px; overflow: hidden; background: var(--soft) center / cover no-repeat; }
+.video .th::after { content: "▶"; position: absolute; inset: 0; margin: auto; width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--blue); display: grid; place-items: center; font-size: 20px; padding-left: 4px; }
+.video small { display: block; margin-top: 14px; color: var(--blue); font-weight: 700; font-size: 16px; }
+.video p { font-weight: 700; font-size: 19px; }
+
+@media (max-width: 1000px) {
+  .hero .wrap, .aireka, .history { grid-template-columns: 1fr; gap: 40px; }
+  .areas, .videos { grid-template-columns: 1fr; }
+  .hero .wrap { padding-block: 48px 64px; }
+}
+
+/* ── 포인트 ── */
+/* 3) 제목 강조어 아래 형광펜 밑줄 */
+.hero h1 em { background: linear-gradient(transparent 68%, rgba(23,100,227,.18) 68%); padding: 0 .06em; }
+/* 4) 카드에 마우스를 올리면 사진 아래 파란 선이 그어짐 */
+.area .img { position: relative; }
+.area .img::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .4s ease; }
+.area:hover .img::after, .area:focus-visible .img::after { transform: scaleX(1); }
+.area:hover h3 { color: var(--blue); }
+/* 연혁 점에 바깥 고리 */
+.timeline li::before { box-shadow: 0 0 0 4px var(--blue-soft); }
+
+/* 첫 화면 사진 자동 전환 (원래 사이트처럼 여러 장이 천천히 바뀜) */
+.hero-img[data-slides] { position: relative; }
+.hero-img[data-slides] img { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity 1.2s ease, transform 6s ease-out; }
+.hero-img[data-slides] img.on { opacity: 1; transform: scale(1); }
+.slide-ctrl { position: absolute; left: 16px; bottom: 16px; z-index: 2; display: flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 999px; background: rgba(15,24,50,.55); backdrop-filter: blur(4px); }
+.slide-ctrl button { width: 44px; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: #fff; font-size: 15px; border-radius: 50%; }
+.slide-ctrl .dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.55); transition: width .3s, background .3s; }
+.slide-ctrl .dot[aria-current="true"]::before { width: 26px; border-radius: 5px; background: #fff; }
+.slide-ctrl button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+
+/* 영어 메인: 단어가 길어 제목을 조금 작게 (en/index.html 에 있던 <style> 을 옮김) */
+html[lang="en"] .hero h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1.15; }
+
+/* 공법 이름(브랜드)을 또렷하게 */
+.area .methods { margin-top: 8px; font-size: 20px; color: var(--blue); }
+
+
+/* ============================================================
+   연혁: 스크롤을 내리면 오래된 순서로 전등이 켜지듯 불이 들어오고,
+         켜진 해에 맞춰 사진이 바뀜
+   ============================================================ */
+/* 사진 틀: 모든 사진을 같은 4:3 크기로 꽉 채움 */
+.hist-photo { position: relative; margin: 32px 0 0; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--navy); box-shadow: 0 18px 40px rgba(20,30,60,.12); }
+.hist-photo .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .7s ease, transform 1.2s ease; }
+.hist-photo .shot.on { opacity: 1; transform: none; }
+.hist-photo .shot.drone { object-position: 0% 50%; }          /* 사진 오른쪽 위 글자가 보이지 않게 */
+.hist-logo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: linear-gradient(135deg, var(--navy), #24408f); }
+.hist-logo img { width: 52%; max-width: 260px; height: auto; padding: 18px 22px; background: #fff; border-radius: 12px; }
+.hist-logo span { color: #fff; font-size: 22px; font-weight: 800; }
+
+/* 넓은 화면: 사진은 화면에 붙어 있고 연혁만 스크롤 */
+@media (min-width: 1001px) {
+  .history > div:first-child { position: sticky; top: 110px; align-self: start; }
+}
+
+/* 연혁 줄 */
+.timeline[data-play] { position: relative; }
+.timeline[data-play]::after { content: ""; position: absolute; left: -2px; top: 0; width: 2px; height: var(--p, 0%); background: linear-gradient(var(--blue), #ffcf4a); transition: height .5s ease; }
+.timeline[data-play] li { padding-bottom: 64px; }
+.timeline[data-play] li:last-child { padding-bottom: 8px; }
+.timeline button { display: block; width: 100%; padding: 10px 16px; margin-left: -16px; border: 0; border-radius: 12px; background: none; font: inherit; text-align: left; cursor: pointer; color: inherit; transition: background .6s ease; }
+.timeline[data-play] time, .timeline[data-play] span { transition: color .5s ease, text-shadow .6s ease; }
+
+/* 꺼진 전등 */
+.timeline[data-play] li::before { left: -9px; top: 22px; width: 16px; height: 16px; background: #c9d1de; box-shadow: inset 0 -2px 0 rgba(0,0,0,.08); z-index: 1; transition: background .3s, box-shadow .3s; }
+.timeline[data-play] li time { color: #a7b0bf; }
+.timeline[data-play] li span { color: #b3bbc8; }
+
+/* 켜진 전등 (지나온 해) */
+.timeline[data-play] li.lit::before { background: #ffd65a; box-shadow: 0 0 0 4px rgba(255,214,90,.25), 0 0 14px rgba(255,190,40,.55); }
+.timeline[data-play] li.lit time { color: var(--navy); }
+.timeline[data-play] li.lit span { color: var(--muted); }
+
+/* 지금 켜진 해: 더 밝게 + 켜질 때 깜빡임 */
+.timeline[data-play] li.now::before { background: #fff3c4; box-shadow: 0 0 0 6px rgba(255,214,90,.35), 0 0 26px 8px rgba(255,190,40,.6), 0 0 60px 18px rgba(255,214,90,.25); animation: bulb-on .7s ease-out; }
+.timeline[data-play] li.now button { background: radial-gradient(ellipse at 0% 50%, rgba(255,214,90,.28), rgba(255,214,90,0) 70%); animation: glow-on .7s ease-out; }
+.timeline[data-play] li.now time { color: var(--blue); text-shadow: 0 0 18px rgba(255,200,60,.45); }
+.timeline[data-play] li.now span { color: var(--ink); font-weight: 600; }
+@keyframes bulb-on { 0% { opacity: .2; } 15% { opacity: 1; } 25% { opacity: .35; } 40% { opacity: 1; } 50% { opacity: .6; } 100% { opacity: 1; } }
+@keyframes glow-on { 0% { opacity: 0; } 15% { opacity: 1; } 25% { opacity: .3; } 40% { opacity: 1; } 100% { opacity: 1; } }
+.timeline button:hover span { color: var(--ink); }

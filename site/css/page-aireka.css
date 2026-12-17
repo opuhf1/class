@@ -1,0 +1,39 @@
+@charset "UTF-8";
+/* aireka 페이지 전용 스타일 (한국어·영어 페이지 공용) */
+.intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: center; }
+.intro p { color: var(--muted); }
+.intro p + p { margin-top: 16px; }
+.scan { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; max-width: 100%; background: #0f1a33; }
+.scan img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+.scan .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(79,209,255,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(79,209,255,.18) 1px, transparent 1px); background-size: 48px 48px; }
+.scan .box { position: absolute; border: 2px solid #4fd1ff; border-radius: 4px; }
+.scan .box span { position: absolute; left: -2px; top: -30px; white-space: nowrap; background: #4fd1ff; color: #0f1a33; font-size: 13px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
+.scan .line { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #4fd1ff, transparent); animation: sweep 4s ease-in-out infinite; }
+@keyframes sweep { 0% { top: 8%; } 50% { top: 90%; } 100% { top: 8%; } }
+.does { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+.does div { padding: 32px 24px 32px 0; border-bottom: 1px solid var(--line); }
+.does b { display: block; font-size: 16px; letter-spacing: .1em; color: var(--blue); }
+.does h3 { margin-top: 10px; font-size: 22px; line-height: 1.4; }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.vs div { border-radius: var(--radius); padding: 36px; }
+.vs .old { background: var(--soft); }
+.vs .new { background: var(--navy); color: #fff; }
+.vs h3 { font-size: 24px; }
+.vs p { margin-top: 12px; }
+.vs .old p { color: var(--muted); }
+.vs .new p { color: #c4cde0; }
+.quote { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.6; font-weight: 600; color: var(--navy); max-width: 900px; }
+.quote em { font-style: normal; color: var(--blue); }
+.milestones { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 40px; }
+.milestones div b { display: block; font-size: 22px; color: var(--navy); }
+.milestones div span { color: var(--muted); }
+@media (max-width: 1000px) {
+  .intro, .vs { grid-template-columns: 1fr; gap: 40px; }
+  .does { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) { .does { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .scan .line { animation: none; top: 50%; } }
+
+/* 실제 에어레카 화면 사진 (균열 번호가 이미 표시돼 있어 그림 상자는 뺌) */
+.scan { aspect-ratio: 4 / 3; }
+.scan img { opacity: 1; }

@@ -1,0 +1,42 @@
+@charset "UTF-8";
+/* about 페이지 전용 스타일 (한국어·영어 페이지 공용) */
+.mission { max-width: 900px; margin: 0 auto; text-align: center; }
+.mission blockquote { margin: 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.5; font-weight: 700; color: var(--navy); letter-spacing: -.02em; }
+.mission p { margin-top: 24px; color: var(--muted); }
+.vision { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.vision div { background: #fff; border-radius: var(--radius); padding: 32px 28px; border: 1px solid var(--line); }
+.vision b { font-size: 16px; color: var(--blue); letter-spacing: .1em; }
+.vision h3 { margin-top: 10px; font-size: 22px; line-height: 1.4; }
+.vision p { margin-top: 10px; color: var(--muted); font-size: 17px; }
+
+.era-tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 48px; }
+.era-tabs button { min-height: 52px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: 700 17px var(--font); color: var(--ink); cursor: pointer; }
+.era-tabs button small { display: block; font-size: 16px; font-weight: 500; color: var(--muted); line-height: 1.2; }
+.era-tabs button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.era-tabs button[aria-selected="true"] small { color: #c4cde0; }
+.era-head { text-align: center; margin-bottom: 32px; }
+.era-head h3 { font-size: 28px; color: var(--navy); }
+.era-head p { color: var(--muted); }
+.years { max-width: 900px; margin: 0 auto; }
+.year { display: grid; grid-template-columns: 140px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+.year > b { font-size: 26px; color: var(--blue); }
+.year ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.year li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; }
+.year li span:first-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cert { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; background: #fff; }
+.cert h3 { font-size: 20px; }
+.cert ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); }
+.place { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.place div { border-radius: var(--radius); padding: 32px; background: var(--soft); }
+.place h3 { font-size: 20px; }
+.place p { margin-top: 8px; color: var(--muted); }
+@media (max-width: 1000px) {
+  .vision { grid-template-columns: 1fr 1fr; }
+  .certs, .place { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .vision { grid-template-columns: 1fr; }
+  .year { grid-template-columns: 1fr; gap: 8px; }
+}

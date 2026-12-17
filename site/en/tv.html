@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oksangnam TV | Pentech</title>
+  <meta name="description" content="Videos from Pentech's YouTube channel Oksangnam TV, organized by method and video type.">
+  <link rel="alternate" hreflang="ko" href="../tv.html">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/page-tv.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="../images/logo_color.webp" alt="Pentech Co., Ltd. Paint Technology" width="152" height="38"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-label="Open menu">☰</button>
+    <nav class="gnb" aria-label="Main menu">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li class="has-sub"><button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-solution">Solutions</button>
+          <ul class="sub" id="sub-solution">
+            <li><a href="solution.html#roof">Roof <span>Roof Guard</span></a></li>
+            <li><a href="solution.html#wall">Exterior Wall <span>Wallter Guard</span></a></li>
+            <li><a href="solution.html#floor">Floor <span>Penter Guard · Road Guard · Polyurea</span></a></li>
+          </ul>
+        </li>
+        <li><a href="aireka.html">Aireka</a></li>
+        <li><a href="tv.html" aria-current="page">Oksangnam TV</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html?type=partner">Partners</a></li>
+      </ul>
+    </nav>
+    <div class="head-call">
+      <span class="lang-switch"><a href="../tv.html" lang="ko" hreflang="ko">KR</a><b aria-current="true">EN</b></span>
+      <a class="tel" href="tel:15997041">1599-7041</a>
+      <a class="btn" href="contact.html">Get a Quote</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="label">YouTube</p>
+      <h1>Oksangnam TV</h1>
+      <p>See <strong class="kw">real site problems and how we solve them</strong>, organized by method and video type. Videos are in Korean.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="tv-tabs" role="tablist" aria-label="Method" id="tvTabs"></div>
+      <div class="types" role="group" aria-label="Video type" id="types"></div>
+      <div id="groups"></div>
+      <div class="channel"><a class="link" href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener">More on our YouTube channel</a></div>
+    </div>
+  </section>
+</main>
+
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div>
+      <h2 id="cta-title">Seeing the same problem in <strong class="kw">your building</strong>?</h2>
+      <p class="sub-link">Looking to partner with us? <a href="contact.html?type=partner">Partnership inquiry</a></p>
+    </div>
+    <div class="actions">
+      <a class="tel" href="tel:15997041">1599-7041</a>
+      <a class="btn" href="contact.html">Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>Pentech Co., Ltd.</strong>
+      <dl>
+        <dt>HQ &amp; R&amp;D Center</dt><dd>인천광역시 서해구 보도진로73번길 10 (Incheon, Korea)</dd>
+        <dt>Factory 2</dt><dd>인천광역시 서해구 백범로810번길 27-1 (Incheon, Korea)</dd>
+        <dt>Customer Service</dt><dd>1599-7041</dd>
+      </dl>
+    </div>
+    <div>
+      <p>Oksangnam TV · Naver Blog</p>
+      <p class="note">This site was redesigned as a final project for a web programming class.<br>Text, photos and videos: pentech.kr</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/videos-data.en.js"></script>
+<script>
+const V = window.PT_VIDEOS, TYPE = window.PT_TYPE, AREA = window.PT_AREA;
+const keys = ['all', ...Object.keys(V)];
+let tab = keys.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'all';
+let type = 'all';
+const $ = id => document.getElementById(id);
+const shown = () => tab === 'all' ? Object.keys(V) : [tab];
+function render() {
+  $('tvTabs').innerHTML = keys.map(k => {
+    const n = k === 'all' ? Object.keys(V).reduce((s, a) => s + V[a].length, 0) : V[k].length;
+    const label = k === 'all' ? 'All' : AREA[k].split(' · ')[0];
+    return `<button type="button" role="tab" aria-selected="${k === tab}" data-k="${k}">${label} ${n}</button>`;
+  }).join('');
+  const pool = shown().flatMap(a => V[a]);
+  const types = ['all', ...Object.keys(TYPE).filter(t => pool.some(v => v[1] === t))];
+  if (!types.includes(type)) type = 'all';
+  $('types').innerHTML = types.map(t => `<button type="button" aria-pressed="${t === type}" data-t="${t}">${t === 'all' ? 'All types' : TYPE[t]}</button>`).join('');
+  const html = shown().map(a => {
+    const list = V[a].filter(v => type === 'all' || v[1] === type);
+    if (!list.length) return '';
+    const visible = opened.has(a) ? list : list.slice(0, SHOW);   // 3 at first
+    const rest = list.length - SHOW;
+    return `<section class="group"><h2>${AREA[a]}<span>${list.length} videos</span></h2><div class="grid">${visible.map(([id, t, title]) =>
+      `<a class="video" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
+        <div class="th" style="background-image:url('https://img.youtube.com/vi/${id}/hqdefault.jpg')"></div>
+        <small>${TYPE[t]}</small><p>${title}</p></a>`).join('')}</div>
+      ${rest > 0 ? `<div class="more-row"><button type="button" class="more-btn" data-more="${a}" aria-expanded="${opened.has(a)}">${opened.has(a) ? 'Show less ▲' : `Show ${rest} more ▼`}</button></div>` : ''}</section>`;
+  }).join('');
+  $('groups').innerHTML = html || '<p class="empty">No videos match.</p>';
+}
+const SHOW = 3;
+const opened = new Set();
+$('groups').addEventListener('click', e => {
+  const b = e.target.closest('[data-more]'); if (!b) return;
+  const a = b.dataset.more;
+  opened.has(a) ? opened.delete(a) : opened.add(a);
+  render();
+  $('groups').querySelector(`[data-more="${a}"]`).focus();
+});
+$('tvTabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  tab = b.dataset.k; opened.clear(); history.replaceState(null, '', tab === 'all' ? location.pathname : `#${tab}`); render();
+  $('tvTabs').querySelector(`[data-k="${tab}"]`).focus();
+});
+$('types').addEventListener('click', e => {
+  const b = e.target.closest('[data-t]'); if (!b) return;
+  type = b.dataset.t; opened.clear(); render(); $('types').querySelector(`[data-t="${type}"]`).focus();
+});
+render();
+</script>
+</body>
+</html>
